@@ -1,24 +1,30 @@
-import { notFound } from "next/navigation";
-import {getProject, projects} from "@/lib/projects";
+import { getProject, projects } from "@/lib/projects";
+import Link from "next/link";
+import{ notFound } from "next/navigation";
 
 export const instant = false;
 
 export function generateStaticParams() {
-  return projects.map((p) => ({slug: p.slug,}));
+    return projects.map((p) => ({ slug : p.slug}));
 }
 
-export default async function ProjectPage({
+export default async function ProjectPage ({
     params,
-}: PageProps<"/projects/[slug]">) {
-   const { slug } = await params;
+}: PageProps<'/projects/[slug]'>) {
+    const { slug } = await params;
+    
 
-   await new Promise((resolve) => setTimeout(resolve, 2000));
-   if slug
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    if (slug === "broken") {
+        throw new Error("This project is broken.");   
+    }
+
     const project = getProject(slug);
 
     if (!project) {
-        return notFound();
+        notFound();
     }
+
     return (
         <main className="p-8">
             <h1 className="text-2xl font-bold">{project.name}</h1>
@@ -28,5 +34,5 @@ export default async function ProjectPage({
                 Back to Projects
             </Link>
         </main>
-    );
+    )
 }
