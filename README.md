@@ -36,3 +36,9 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # DC6_Activity
 # DC6_Activity
+
+## Quick Answers
+
+1. **Why do we `await params` in Next.js 16?** `params` is a promise, so awaiting it gives us the route values (such as a slug) when they are ready.
+2. **When do `loading.tsx` and `error.tsx` show?** `loading.tsx` shows while a route segment's content is loading. `error.tsx` shows if rendering that segment or its children throws an error.
+3. **Why must `error.tsx` start with `"use client"`?** It is a React error boundary, and Next.js requires error boundaries to run as Client Components.
