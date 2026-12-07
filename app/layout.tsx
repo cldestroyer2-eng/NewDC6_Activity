@@ -36,6 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               >
                 Projects
               </Link>
+
+              
             </div>
           </nav>
         </header>
