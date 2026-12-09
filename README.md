@@ -42,3 +42,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 1. **Why do we `await params` in Next.js 16?** `params` is a promise, so awaiting it gives us the route values (such as a slug) when they are ready.
 2. **When do `loading.tsx` and `error.tsx` show?** `loading.tsx` shows while a route segment's content is loading. `error.tsx` shows if rendering that segment or its children throws an error.
 3. **Why must `error.tsx` start with `"use client"`?** It is a React error boundary, and Next.js requires error boundaries to run as Client Components.
+
+## Server and Client Components
+
+1. **Which of your files are Client Components, and why?** `app/projects/project-search.tsx` is a Client Component because it uses state and an input event to filter projects as someone types. `app/projects/[slug]/favorite-button.tsx` is also a Client Component because it uses state and a click handler to toggle the favorite label.
+2. **Why is your `/projects` page not a Client Component?** `app/projects/page.tsx` only reads the project data and renders the page shell, so it does not need browser state or event handlers. Keeping it on the server avoids sending that page code to the browser.
+3. **How does the list get from the server page to the search box?** The server page imports `projects` and passes the array to `<ProjectSearch projects={projects} />`. Next.js sends those serializable project objects across the Server/Client boundary as props.
